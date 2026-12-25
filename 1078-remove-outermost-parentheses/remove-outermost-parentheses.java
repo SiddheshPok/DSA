@@ -1,22 +1,42 @@
 class Solution {
     public String removeOuterParentheses(String s) {
-        StringBuilder ans = new StringBuilder();
+        // StringBuilder ans = new StringBuilder();
+        // int depth = 0;
+        // for(char ch : s.toCharArray()) { 
+        //     if(ch == '(') {
+        //         if(depth > 0) {
+        //             ans.append('(');
+        //         }
+        //         depth++;
+        //     }
+        //     else {
+        //         depth--;
+        //         if(depth > 0) {
+        //             ans.append(ch);
+        //         }
+        //     }
+        // }
+        // return ans.toString();
+
+        StringBuilder sb = new StringBuilder();
         int depth = 0;
-        for(char ch : s.toCharArray()) { 
+
+        for(int i = 0; i < s.length(); i++) {
+            char ch = s.charAt(i);
+
             if(ch == '(') {
                 if(depth > 0) {
-                    ans.append('(');
+                    sb.append('(');
                 }
                 depth++;
             }
             else {
                 depth--;
                 if(depth > 0) {
-                    ans.append(ch);
+                    sb.append(ch);
                 }
             }
         }
-        return ans.toString();
-
+        return sb.toString();
     }
 }
