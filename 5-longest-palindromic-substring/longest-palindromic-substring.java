@@ -1,33 +1,30 @@
 class Solution {
-    int max = 0;
-    int start = 0;
-    int end = 0;
-    public boolean ispalindrome(String s, int i, int j){
-        while(i < j){
-            if(s.charAt(i) != s.charAt(j)){
+    private boolean palindrome(String s, int l, int r) {
+        while(l <= r) {
+            if(s.charAt(l) != s.charAt(r)) {
                 return false;
             }
-            i++;
-            j--;
+            l++;
+            r--;
         }
         return true;
     }
     public String longestPalindrome(String s) {
-        int n = s.length();
-        for(int i = 0; i < n; i++)
-        {
-            for(int j = i; j < n; j++)
-            {
-                if(ispalindrome(s,i,j) == true)
-                {
-                    if(j - i + 1 > max){
-                        max = j - i + 1;
-                        start = i;
-                        end = j;
+        String ans = "";
+        for(int i = 0; i < s.length(); i++) {
+            char ch = s.charAt(i);
+
+            for(int j = s.length()-1; j >= i; j--) {
+                char chh = s.charAt(j);
+                if(ch == chh){
+                    if(palindrome(s,i,j)) {
+                        if(j - i + 1 > ans.length()) {
+                            ans = s.substring(i,j+1);
+                        }
                     }
                 }
             }
         }
-        return s.substring(start,end+1);
+        return ans;
     }
 }
