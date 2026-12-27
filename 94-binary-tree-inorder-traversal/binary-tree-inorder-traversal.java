@@ -16,9 +16,8 @@
 class Solution {
     public void inorder(TreeNode root, List<Integer> ans)
     {
-        if( root == null )
-        {
-            return ;
+        if(root == null) {
+            return;
         }
         inorder(root.left,ans);
         ans.add(root.val);
